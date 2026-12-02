@@ -1,3 +1,38 @@
+![Ovia Inc — KELP roundtrip result figure, from the upstream manual in this repository](manual/figs/revtest_roundtrip.png)
+
+## Ovia Inc KELP fork
+
+This repository is a fork of [CliDyn/kelp](https://github.com/CliDyn/kelp), held in the Ovia Inc collection for evaluation. Modifications by Ovia Inc: this header (Ovia section, story, and reference note), added December 2, 2026 as part of the daily rotation that brings every repository in the collection to the same standard. Upstream code and content are otherwise unchanged from the fork point, except where a later commit says so. All credit for the project belongs to the upstream author and contributors; the licence is BSD 3-Clause, as recorded in the upstream repository.
+
+### What this is
+
+KELP, the Kinematic Engine for Lagrangian Particles, is a particle tracker for ocean model output, written in Python with compiled kernels. It tracks particles forward or backward in time, in two or three dimensions, across triangular meshes, mixed meshes of triangles and quadrilaterals, the FESOM family among them, and HEALPix stores, with reproducible stochastic trajectories and streaming NetCDF or Zarr output. The upstream record shows version 1.1.0, released November 16, 2026.
+
+### Story
+
+Most repositories in this collection sit on the agent, context, memory, and serving shelves. KELP sits on a different shelf, and it earns its place there for a reason that runs through the whole collection: the repository is built to be driven by an agent. Its own README opens by telling an agent, in ordinary words, what run is wanted, and the working method rests on seven skills, each a plain Markdown instruction file that teaches one part of the job, from writing a configuration to diagnosing a slow run. That is context engineering in a scientific setting, instruction files carrying hard won practice so a general agent can do specialist work. We forked CliDyn/kelp on November 17, 2026, the day after the 1.1.0 release, to study that pattern where it was built for real work, and to hold a serious scientific data workflow beside the studio data work: trajectories as data, at a scale of millions of particles, with reproducibility treated as a requirement rather than a hope.
+
+### What we evaluate
+
+- The skills pattern in practice: whether plain Markdown instruction files carry a specialist workflow well enough for an agent to run it end to end, and what that teaches the skill files we write for other shelves.
+- Reproducibility under scale: keyed random draws, restart files, and resumable chains that promise bit for bit identical results across thread counts and restarts.
+- Mesh handling as a data problem: one kernel set across triangular, mixed, and HEALPix stores, and what that discipline means for data pipelines that must read more than one shape of source.
+- Output discipline: CF trajectory files, streamed writing, and records that stay readable while a run is still going.
+
+### OVIA en français
+
+OVIA est un studio et un laboratoire qui conçoit, construit et exploite des technologies pour tous, dans tous les domaines. KELP est un outil de suivi de particules lagrangiennes pour les sorties de modèles océaniques, écrit en Python avec des noyaux compilés, qui suit les particules sur des maillages non structurés et des grilles HEALPix. Nous avons copié le projet en novembre 2026 pour étudier sa conception pensée pour les agents, où sept fichiers d'instructions en Markdown portent le savoir-faire du domaine, ainsi que sa discipline de reproductibilité à grande échelle. Le crédit du projet revient à l'auteur en amont et la licence BSD 3-Clause est préservée.
+
+### OVIA en español
+
+OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquier persona, en cualquier dominio. KELP es una herramienta de seguimiento de partículas lagrangianas para salidas de modelos oceánicos, escrita en Python con núcleos compilados, que sigue partículas sobre mallas no estructuradas y rejillas HEALPix. Copiamos el proyecto en noviembre de 2026 para estudiar su diseño pensado para agentes, donde siete archivos de instrucciones en Markdown llevan el conocimiento del dominio, junto con su disciplina de reproducibilidad a gran escala. El crédito del proyecto corresponde al autor original y se conserva la licencia BSD 3-Clause.
+
+### Modifications and sync
+
+Ovia modifications are documentation only: this header, added December 2, 2026. Before this pass the fork carried no Ovia commits; its head was the upstream 1.1.0 merge commit. A sync was not applied in this pass; the exact ahead and behind count was not verified in this run, because the public compare endpoint returned a rate limit response on December 2, 2026, and a reviewed sync is the recommendation.
+
+---
+
 # KELP
 
 **Kinematic Engine for Lagrangian Particles.**
@@ -94,6 +129,7 @@ time:
 
 Every feature is a key in this file; only resuming a run that outlives one job
 needs a small Python driver (below).
+
 The complete list of keys, defaults and validation is in the
 [Config file reference](#config-file-reference) below and, with prose and
 file-discovery rules, in [`docs/configuration.md`](docs/configuration.md). How to
@@ -280,6 +316,7 @@ annotated template: [`config.yaml`](config.yaml).
 | `t_resuspend` | `null` | s; stochastic resuspension timescale |
 | `seed` | `null` (`diffusion.seed`) | counter-RNG seed for beaching draws |
 
+
 ### `mesh`
 
 | Key | Default | Meaning |
@@ -309,7 +346,7 @@ annotated template: [`config.yaml`](config.yaml).
 | `particle_offset` | `null` | global index of the file's first particle in a sharded release (default: the shard file's header, else 0) |
 | `output_path` | `""` | `.nc` → NetCDF, `.zarr` → Zarr; empty = in-memory only |
 | `time_averaging` | `null` (warns) | `mean` (time-averaged output; timestamps shifted to window midpoints) / `instant`; FESOM 1.4: leave unset (the reader resolves each record's time; refused) |
-| `time_stamp`, `time_window`, `time_offset` | `null` | FESOM 1.4 only, for files that do not say what their stamps mean: `start`/`centre`/`end`/`instant` + `calendar_month`/`calendar_year`/`calendar_day`/`"<n> <s\|min\|h\|d>"`; a fixed `"<±n> <unit>"` shift of the raw stamps |
+| `time_stamp`, `time_window`, `time_offset` | `null` | FESOM 1.4 only, for files that do not say what their stamps mean: `start`/`centre`/`end`/`instant` + `calendar_month`/`calendar_year`/`calendar_day`/`"<n> <s|min|h|d>"`; a fixed `"<±n> <unit>"` shift of the raw stamps |
 
 ### `time`
 
