@@ -316,7 +316,6 @@ annotated template: [`config.yaml`](config.yaml).
 | `t_resuspend` | `null` | s; stochastic resuspension timescale |
 | `seed` | `null` (`diffusion.seed`) | counter-RNG seed for beaching draws |
 
-
 ### `mesh`
 
 | Key | Default | Meaning |
