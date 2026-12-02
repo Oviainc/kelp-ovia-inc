@@ -129,7 +129,6 @@ time:
 
 Every feature is a key in this file; only resuming a run that outlives one job
 needs a small Python driver (below).
-
 The complete list of keys, defaults and validation is in the
 [Config file reference](#config-file-reference) below and, with prose and
 file-discovery rules, in [`docs/configuration.md`](docs/configuration.md). How to
@@ -345,7 +344,7 @@ annotated template: [`config.yaml`](config.yaml).
 | `particle_offset` | `null` | global index of the file's first particle in a sharded release (default: the shard file's header, else 0) |
 | `output_path` | `""` | `.nc` → NetCDF, `.zarr` → Zarr; empty = in-memory only |
 | `time_averaging` | `null` (warns) | `mean` (time-averaged output; timestamps shifted to window midpoints) / `instant`; FESOM 1.4: leave unset (the reader resolves each record's time; refused) |
-| `time_stamp`, `time_window`, `time_offset` | `null` | FESOM 1.4 only, for files that do not say what their stamps mean: `start`/`centre`/`end`/`instant` + `calendar_month`/`calendar_year`/`calendar_day`/`"<n> <s|min|h|d>"`; a fixed `"<±n> <unit>"` shift of the raw stamps |
+| `time_stamp`, `time_window`, `time_offset` | `null` | FESOM 1.4 only, for files that do not say what their stamps mean: `start`/`centre`/`end`/`instant` + `calendar_month`/`calendar_year`/`calendar_day`/`"<n> <s\|min\|h\|d>"`; a fixed `"<±n> <unit>"` shift of the raw stamps |
 
 ### `time`
 
